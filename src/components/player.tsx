@@ -96,7 +96,7 @@ export default function Player() {
         client,
         active: () => useStore.getState().state === State.READY,
         building: (data) => damageEntity(data.id, 100),
-        tree: (data) => damageEntity(data.id, 100),
+        //tree: (data) => damageEntity(data.id, 100),
         turret: (data) => damageEntity(data.id, 100),
         plant: (data) => damageEntity(data.id, 100),
         bullet: (data) => {

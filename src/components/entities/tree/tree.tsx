@@ -45,6 +45,14 @@ function Tree({
     useCollisionDetection({
         client: crown,
         autoRemove: false,
+        player() {
+            createLeaves({
+                position: [x, y, z],
+                size: [.2, .2, 0],
+                velocity: [0, 1, 4],
+                count: [1, 3],
+            })
+        },
         bullet: ({ bullet, point, normal }) => {
             if (damagedBy.has(bullet.id)) {
                 return

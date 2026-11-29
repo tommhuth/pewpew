@@ -35,14 +35,7 @@ export default function PlacementPanel({ className = "" }: { className?: string 
 
     return (
         <div className={`flex flex-col gap-4 p-3 rounded bg-black/50 backdrop-blur-xs font-mono text-xs text-white whitespace-nowrap ${className}`}>
-            <ModelSelect
-                value={placement.type}
-                onChange={(type) => {
-                    if (!type) return
 
-                    setPlacementKind(placement.id, makePlacementData(type))
-                }}
-            />
 
             {placement.type === EntityType.TREE && (
                 <select
@@ -97,6 +90,14 @@ export default function PlacementPanel({ className = "" }: { className?: string 
                 legend="Position"
                 value={placement.position}
                 onChange={(position) => updatePlacement(placement.id, { position })}
+            />
+            <ModelSelect
+                value={placement.type}
+                onChange={(type) => {
+                    if (!type) return
+
+                    setPlacementKind(placement.id, makePlacementData(type))
+                }}
             />
         </div>
     )

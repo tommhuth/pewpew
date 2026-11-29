@@ -1,12 +1,16 @@
-import { Ref, useImperativeHandle, useRef } from "react"
+import { Ref, useImperativeHandle, useMemo, useRef } from "react"
 import { useGLTF } from "@react-three/drei"
-import { ThreeElements } from "@react-three/fiber"
-import { Group, Mesh } from "three"
+import { ThreeElements, useFrame } from "@react-three/fiber"
+import { Group, Mesh, Quaternion, Vector3 } from "three"
 import { spacebitsMaterial, spacebitsMaterialPool } from "@components/entities/spacebits-material"
 import treesModel from "@assets/models/trees.glb"
 import { Tuple3 } from "@src/types/global"
 import { useMaterialSwap } from "@src/hooks/use-material-swap"
 import { useBend } from "@src/hooks/use-bend"
+import QuaternionSpring from "@lib/helpers/quaternion-spring"
+import { useStore } from "@lib/store"
+import { clamp, ndelta } from "@lib/helpers/utils"
+import random from "@huth/random"
 
 export enum TreeType {
     TYPE3_01 = "Tree_Type3_01_Model",
@@ -43,9 +47,15 @@ type TreeModelProps = {
     variant: TreeType
 } & Omit<ThreeElements["mesh"], "ref">
 
+const _quat = new Quaternion()
+const _axis = new Vector3()
+const _pos = new Vector3()
+
 export default function TreeModel({ ref, variant, position, ...rest }: TreeModelProps) {
     const { nodes } = useGLTF(treesModel) as unknown as { nodes: Record<TreeType, Mesh> }
     const tiltRef = useRef<Group>(null)
+    const oRef = useRef<Group>(null)
+    const spring = useMemo(() => new QuaternionSpring(random.integer(90, 110), random.integer(2, 4)), [])
 
     const flash = useMaterialSwap(tiltRef, spacebitsMaterialPool)
     const bend = useBend(tiltRef)
@@ -55,18 +65,42 @@ export default function TreeModel({ ref, variant, position, ...rest }: TreeModel
         flash,
     }), [bend, flash])
 
+    useFrame((state, delta) => {
+        let player = useStore.getState().player.object
+
+        if (!player || !Array.isArray(position)) {
+            return
+        }
+
+        let radius = 2
+        let maxBend = .2 // radians
+        let away = _pos.set(position[0], position[1] + 1.25, position[2]).sub(player.position)
+        let closeness = 1 - clamp(away.length() / radius)
+
+        _axis.set(away.z, 0, -away.x).normalize()
+        _quat.setFromAxisAngle(_axis, maxBend * closeness)
+
+        spring.update(_quat, ndelta(delta))
+
+        oRef.current?.quaternion.copy(spring.current)
+    })
+
     return (
         <group
             position={position}
-            ref={tiltRef}
+            ref={oRef}
         >
-            <mesh
-                geometry={nodes[variant].geometry}
-                material={spacebitsMaterial}
-                castShadow
-                receiveShadow
-                {...rest}
-            />
+            <group
+                ref={tiltRef}
+            >
+                <mesh
+                    geometry={nodes[variant].geometry}
+                    material={spacebitsMaterial}
+                    castShadow
+                    receiveShadow
+                    {...rest}
+                />
+            </group>
         </group>
     )
 }
