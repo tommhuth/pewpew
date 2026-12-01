@@ -71,7 +71,7 @@ export default function App() {
                 )
             })}
 
-            <color attach={"background"} args={["#fff"]} />
+            <color attach={"background"} args={["#040919"]} />
 
             <Camera />
             <Lights />

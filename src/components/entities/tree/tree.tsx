@@ -13,7 +13,7 @@ import { Tuple3 } from "@src/types/global"
 const trunkSize: Tuple3 = [.28, 1.03, .28]
 const crownSize: Tuple3 = [1.25, 1.5, 1.25]
 
-export const crownColor = "#60c439"
+export const crownColor = "#ef7dd8"
 
 function Tree({
     id,
@@ -45,12 +45,12 @@ function Tree({
     useCollisionDetection({
         client: crown,
         autoRemove: false,
-        player() {
+        player(data, { position }) {
             createLeaves({
-                position: [x, y, z],
+                position,
                 size: [.2, .2, 0],
                 velocity: [0, 1, 4],
-                count: [1, 3],
+                count: [0, 1],
             })
         },
         bullet: ({ bullet, point, normal }) => {

@@ -65,13 +65,13 @@ export default function Lights() {
         <>
             <ambientLight
                 color={"#fff"}
-                intensity={1}
+                intensity={.25}
             />
             <directionalLight
                 ref={shadowLight}
                 color="#fff"
                 position={[-.35, .2, iz]}
-                intensity={12}
+                intensity={11}
                 castShadow
                 shadow-camera-near={-15} // y
                 shadow-camera-far={20}
@@ -86,7 +86,7 @@ export default function Lights() {
             <directionalLight
                 color="#fff"
                 position={[-1, .5, -1]}
-                intensity={2}
+                intensity={0}
             />
         </>
     )

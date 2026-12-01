@@ -56,7 +56,7 @@ const fragmentShader = /* glsl */`
         float grow =  step(dist, radius);
         int dither = ditherStep(gl_FragCoord.xy, alpha * intersection * grow,  2., .5);
 
-        gl_FragColor = vec4(vec3(.5), 1.);
+        gl_FragColor = vec4(vec3(0.), 1.);
 
         applyLights(vWorldPosition);
 

@@ -60,15 +60,16 @@ export class ParticleMaterial extends MeshPhongMaterial {
                 ${noise}
             `)
         shader.fragmentShader = shader.fragmentShader.replace("#include <dithering_fragment>", /* glsl */`
-            vec3 col = vColor.rgb * map(random(vec2(vInstanceId, 0.)), 0., 1., .85, 1.1);
+            vec3 col = vColor.rgb * map(random(vec2(vInstanceId, 0.)), 0., 1., .75, 2.);
+            
             // filled per element, mali skips default precision on array constructors
             vec3 palette[3];
-            palette[0] = col * .9;
-            palette[1] = col;
-            palette[2] = col + vec3(.1);
+            palette[0] = col * .1;
+            palette[1] = col * .6;
+            palette[2] = col + .1;
             int dither = ditherStep(gl_FragCoord.xy, map(light, .0, 5., 0., 1.), 3., 1.);
 
-            gl_FragColor.rgb = palette[dither] ;
+            gl_FragColor.rgb = palette[dither];
 
             applyLights(vWorldPosition);
         `)

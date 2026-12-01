@@ -20,7 +20,7 @@ import { useMaterialSwap } from "@src/hooks/use-material-swap"
 import { glassMaterialPool } from "@components/entities/glass-material"
 import { timeout } from "@lib/timeout"
 
-const particleColor = "#eaecf2"
+const particleColor = "#526cd1"
 
 function explode([x, y, z]: Tuple3, radius: number) {
     let r = Math.max(radius, .85)
@@ -38,7 +38,7 @@ function explode([x, y, z]: Tuple3, radius: number) {
         normal: [0, 1, 0],
         spread: [[-1, 1], [-1, 1]],
         count: [30, 40],
-        radius: [.01, .25],
+        radius: [.01, .3],
         color: particleColor,
         stagger: [-150, 0],
     })
@@ -74,7 +74,7 @@ function Building({
                 normal,
                 speed: [1, 5],
                 count: [2, 4],
-                radius: [.05, .15],
+                radius: [.025, .2],
                 stagger: [0, 0],
                 color: particleColor,
                 restitution: [.4, .8]

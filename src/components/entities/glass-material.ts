@@ -34,8 +34,8 @@ export class GlassMaterial extends SpacebitsMaterial {
     onBeforeCompile(shader: WebGLProgramParametersWithUniforms) {
         // the see through swatch
         shader.uniforms.uGlassSwatch = { value: new Vector2(7, 3) }
-        // swatch the glass takes its colors from, blue to dark blue
-        shader.uniforms.uGlassGradient = { value: new Vector2(1, 1) }
+        // swatch the glass takes its colors from
+        shader.uniforms.uGlassGradient = { value: new Vector2(2, 1) }
         shader.uniforms.uGlassOpacity = { value: .8 }
 
         super.onBeforeCompile(shader)

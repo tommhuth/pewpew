@@ -1,5 +1,5 @@
 import { MeshPhongMaterial, SRGBColorSpace, TextureLoader, Vector2, WebGLProgramParametersWithUniforms } from "three"
-import spacebitsTextureUrl from "@assets/textures/spacebits_texture_alt.png"
+import spacebitsTextureUrl from "@assets/textures/spacebits_texture_dark.png"
 import dithering from "@shaders/dither.glsl"
 import { syncLights } from "@components/effects/lights/lights"
 import { lightsChunk, makeLightsUniform } from "@components/effects/lights/light-shader"

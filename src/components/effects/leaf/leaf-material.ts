@@ -67,9 +67,9 @@ export class LeafMaterial extends MeshPhongMaterial {
             // android missing precision error, define values later
             vec3 palette[3];
 
-            palette[0] = col * .8;
-            palette[1] = col;
-            palette[2] = col + vec3(.2);
+            palette[0] = col * .2;
+            palette[1] = col * .6;
+            palette[2] = col;
 
             int dither = ditherStep(gl_FragCoord.xy, map(light, .0, 5., 0., 1.), 3., .5);
 

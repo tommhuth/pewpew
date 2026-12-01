@@ -13,10 +13,10 @@ import { ndelta } from "@lib/helpers/utils"
 import random from "@huth/random"
 
 const palette = [
-    "#959eb1",
-    "#ccd0d9",
-    "#f1f2f6",
-    "#fbfbfd",
+    "#000010",
+    "#00002f",
+    "#00004d",
+    "#00006c",
 ].map(i => new Color(i).convertLinearToSRGB())
 
 interface ExplosionShockwaveUniform {
@@ -82,7 +82,7 @@ export class TerrainMaterial extends MeshPhongMaterial {
     constructor() {
         super({
             shininess: 6,
-            specular: "#666",
+            specular: "#000",
             toneMapped: false,
             color: "#212629",
         })
@@ -197,7 +197,7 @@ export class TerrainMaterial extends MeshPhongMaterial {
                     int dithered = ditherStep(gl_FragCoord.xy, faded, 2., 1.);
 
                     if (dithered == 1){ 
-                        gl_FragColor.rgb += vec3(.2);
+                        gl_FragColor.rgb = vec3(1.);
                         break;
                     }
                 }

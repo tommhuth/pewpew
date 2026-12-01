@@ -11,7 +11,7 @@ import { getCollisionBox } from "@lib/world/bounding-boxes"
 
 const coll = getCollisionBox("plant", 0)
 
-export const crownColor = "#60c439"
+export const crownColor = "#ef7dd8"
 
 function Plant({
     id,
