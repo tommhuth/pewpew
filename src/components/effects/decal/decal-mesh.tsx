@@ -64,13 +64,7 @@ export default function DecalMesh() {
             decal.time += ndelta(delta) * 1_000
 
             setBufferAttribute(geometry, "aTime", t, decal.index)
-            setMatrixAt({
-                instance: decalInstance,
-                index: decal.index,
-                position: decal.position,
-                rotation: [0, decal.rotation, 0],
-                scale: decal.scale,
-            })
+            setMatrixAt(decalInstance, decal.index, decal.position, [0, decal.rotation, 0], decal.scale)
 
             // fully grown, the slot keeps its last matrix and time until reused
             if (t >= 1) {

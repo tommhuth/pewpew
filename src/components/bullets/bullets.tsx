@@ -1,6 +1,6 @@
 import { useFrame } from "@react-three/fiber"
 import { useTransitionedState } from "@src/hooks/use-transitioned-state"
-import { Color, ColorRepresentation, CylinderGeometry, InstancedMesh, Vector3 } from "three"
+import { Color, ColorRepresentation, InstancedMesh, PlaneGeometry, Vector3 } from "three"
 import random from "@huth/random"
 import { useStore } from "@lib/store"
 import { dispatchCollisionEvent, getBulletCollision } from "@lib/helpers/collisions"
@@ -12,9 +12,9 @@ import LoopCounter from "@lib/helpers/loop-counter"
 import { lightIndex, updateLight } from "@components/effects/lights/lights"
 import { Bullet, Owner } from "@src/types/bullet"
 import { Tuple3 } from "@src/types/global"
-import { WorldPart } from "@src/types/world"
-import { getPartTerrainHeightAt } from "@lib/world/terrain"
 import { createParticles } from "@components/effects/particle/particle-mesh"
+import { useMemo } from "react"
+import { getTerrainHit } from "@lib/world/terrain"
 
 // pool of all bullets, reused for the lifetime of the app to avoid per-shot allocs
 const pool: Bullet[] = Array.from({ length: BULLET_COUNT }, (_, i) => ({
@@ -29,7 +29,6 @@ const pool: Bullet[] = Array.from({ length: BULLET_COUNT }, (_, i) => ({
     rotation: 0,
 }))
 
-// active bullets, references into pool. nothing renders off the list
 export const bullets: Bullet[] = []
 
 const bulletIndex = new LoopCounter(BULLET_COUNT)
@@ -84,42 +83,16 @@ export function removeBullet(id: string) {
     }
 }
 
-// the part the bullet is inside the terrain of, if any
-function getTerrainHit(bullet: Bullet, parts: WorldPart[]) {
-    const { position } = bullet.line
+const BULLET_SCALE: Tuple3 = [BULLET_SIZE * 1.5, 1, .2]
 
-    for (let i = 0, n = parts.length; i < n; i++) {
-        const part = parts[i]
-
-        if (position.z >= part.position.z && position.z < part.position.z + part.size[1]) {
-            return position.y < part.position.y + getPartTerrainHeightAt(part.terrain, position, part.position.z) ? part : null
-        }
-    }
-
-    return null
-}
-
-// set up front so the first setColorAt doesnt add instanceColor and recompile the shader
-const colors = new Float32Array(BULLET_COUNT * 3).fill(1)
-const cylinder = new CylinderGeometry(.5, .5, 1, 10, 1)
-
-// along x, same as bullet rotation 0
-cylinder.rotateZ(Math.PI * .5)
-
-// reused each frame per bullet, avoids param object + tuple literal allocations
-const _bulletRot: Tuple3 = [0, 0, 0]
-const _bulletScale: Tuple3 = [BULLET_SIZE, .1, .1]
-const _bulletMatrix = {
-    instance: null as unknown as InstancedMesh,
-    index: 0,
-    position: null as unknown as Vector3,
-    rotation: _bulletRot,
-    scale: _bulletScale,
-}
 const _lightInnerColor = new Color("#fff")
-const _lightOuterColor = new Color("#fffcde")
+const _lightOuterColor = new Color("#fff")
+const geometry = new PlaneGeometry(1, 1, 1, 1)
+
+geometry.rotateX(-Math.PI * .5)
 
 export default function Bullets() {
+    const colors = useMemo(() => new Float32Array(BULLET_COUNT * 3).fill(1), [])
     const [instance, setInstance] = useTransitionedState<InstancedMesh | null>(null)
 
     useInstanceClear(instance, BULLET_COUNT)
@@ -131,15 +104,14 @@ export default function Bullets() {
             return
         }
 
-        // backwards so removing while looping is safe
         for (let i = bullets.length - 1; i >= 0; i--) {
             const bullet = bullets[i]
-            const hit = getBulletCollision(bullet)
-            const part = hit ? null : getTerrainHit(bullet, world.parts)
+            const collision = getBulletCollision(bullet)
+            const terrainHit = collision ? null : getTerrainHit(bullet, world.parts)
             let dead = false
 
-            if (hit) {
-                let [client, normal, point] = hit
+            if (collision) {
+                let [client, normal, point] = collision
 
                 dead = dispatchCollisionEvent({
                     client,
@@ -147,7 +119,7 @@ export default function Bullets() {
                     normal: normal.toArray(),
                     point: point.toArray()
                 })
-            } else if (part) {
+            } else if (terrainHit) {
                 const { position } = bullet.line
 
                 createParticles({
@@ -175,14 +147,14 @@ export default function Bullets() {
             bullet.line.position.x += bullet.line.direction.x * bullet.speed * ndelta(delta)
             bullet.line.position.z += bullet.line.direction.z * bullet.speed * ndelta(delta)
 
-            _bulletRot[1] = bullet.rotation
-            _bulletMatrix.instance = instance
-            _bulletMatrix.index = bullet.index
-            _bulletMatrix.position = bullet.line.position
-            setMatrixAt(_bulletMatrix)
-
-            // radius, decay, intensity. stops once the bullet is gone and the light fades out
-            updateLight(bullet.lightIndex, 2, 3, 1, bullet.line.position, _lightInnerColor, _lightOuterColor)
+            setMatrixAt(
+                instance,
+                bullet.index,
+                bullet.line.position,
+                [0, bullet.rotation, 0],
+                BULLET_SCALE
+            )
+            updateLight(bullet.lightIndex, 2, 3, 1, bullet.line.position, _lightInnerColor, _lightOuterColor.set(bullet.color))
 
             let outside = Math.abs(bullet.line.position.z - player.object.position.z) > 20
                 || bullet.line.position.x < -10
@@ -199,12 +171,11 @@ export default function Bullets() {
     return (
         <instancedMesh
             ref={setInstance}
-            args={[cylinder, undefined, BULLET_COUNT]}
-            castShadow
+            args={[geometry, undefined, BULLET_COUNT]}
             frustumCulled={false}
         >
             <instancedBufferAttribute attach="instanceColor" args={[colors, 3]} />
-            <meshLambertMaterial color={"red"} />
+            <bulletMaterial />
         </instancedMesh>
     )
 }

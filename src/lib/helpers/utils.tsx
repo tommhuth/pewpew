@@ -27,25 +27,16 @@ const _quaternion = new Quaternion()
 const _position = new Vector3(0, 0, 0)
 const _scale = new Vector3(1, 1, 1)
 const _euler = new Euler()
-const _defaultPosition: Tuple3 = [0, 0, 0]
 const _defaultRotation: Tuple3 = [0, 0, 0]
-const _defaultScale: Tuple3 = [1, 1, 1]
+const _nullPosition: Tuple3 = [0, 0, 100_000]
 
-interface SetMatrixAtParams {
-    instance: InstancedMesh
-    index: number
-    position?: Tuple3 | Vector3
-    rotation?: Tuple3 | Tuple4 | Vector3
-    scale?: Tuple3 | Vector3 | number
-}
-
-export function setMatrixAt({
-    instance,
-    index,
-    position = _defaultPosition,
-    rotation = _defaultRotation,
-    scale = _defaultScale,
-}: SetMatrixAtParams) {
+export function setMatrixAt(
+    instance: InstancedMesh,
+    index: number,
+    position: Tuple3 | Vector3,
+    rotation: Tuple3 | Tuple4 | Vector3 = _defaultRotation,
+    scale: Tuple3 | Vector3 | number = 1,
+) {
     if (Array.isArray(position)) {
         _position.set(position[0], position[1], position[2])
     } else {
@@ -69,19 +60,12 @@ export function setMatrixAt({
     }
 
     instance.setMatrixAt(index, _matrix.compose(_position, _quaternion, _scale))
-    // only upload the changed slot, three merges adjacent ranges
     instance.instanceMatrix.addUpdateRange(index * 16, 16)
     instance.instanceMatrix.needsUpdate = true
 }
 
 export function setMatrixNullAt(instance: InstancedMesh, index: number) {
-    setMatrixAt({
-        instance,
-        index,
-        position: [0, 0, 100_000],
-        scale: [0, 0, 0],
-        rotation: [0, 0, 0]
-    })
+    setMatrixAt(instance, index, _nullPosition, undefined, 0)
 }
 
 const _color = new Color()

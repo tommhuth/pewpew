@@ -12,7 +12,7 @@ import { terrainMaterial } from "./terrain-material"
 
 const MAX_PARTS = 12
 const types = Object.values(TerrainType)
-// most cells of a type per part, base types can fill a whole part
+// some cells are very special and dont need many instances
 const cellsPerPart: Partial<Record<TerrainType, number>> = {
     [TerrainType.HOLE]: 10,
     [TerrainType.TALL_HOLE]: 10,
@@ -50,12 +50,12 @@ function TerrainMesh({ type, geometry, parts }: TerrainMeshProps) {
                         continue
                     }
 
-                    setMatrixAt({
+                    setMatrixAt(
                         instance,
-                        index: index++,
-                        position: getCellPosition(x, z, part.position),
-                        rotation: [0, cell.rotation * Math.PI / 2, 0],
-                    })
+                        index++,
+                        getCellPosition(x, z, part.position),
+                        [0, cell.rotation * Math.PI / 2, 0],
+                    )
                 }
             }
         }

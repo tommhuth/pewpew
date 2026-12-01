@@ -2,6 +2,7 @@ import { Vector3Like } from "three"
 import { smoothstep } from "three/src/math/MathUtils.js"
 import { Tuple3 } from "@src/types/global"
 import type { WorldPart } from "@src/types/world"
+import { Bullet } from "@src/types/bullet"
 
 export const MAP_WIDTH = 6
 export const MAP_DEPTH = 7
@@ -110,8 +111,23 @@ export function getPartTerrainHeightAt(
     return 0
 }
 
+// collision with terrain 
+export function getTerrainHit(bullet: Bullet, parts: WorldPart[]): WorldPart | null {
+    const { position } = bullet.line
+
+    for (let i = 0, n = parts.length; i < n; i++) {
+        const part = parts[i]
+
+        if (position.z >= part.position.z && position.z < part.position.z + part.size[1]) {
+            return position.y < part.position.y + getPartTerrainHeightAt(part.terrain, position, part.position.z) ? part : null
+        }
+    }
+
+    return null
+}
+
 // world terrain height at a position
-export function getTerrainHeightAt(parts: WorldPart[], position: Vector3Like, ignoreHole = false) {
+export function getTerrainHeightAt(parts: WorldPart[], position: Vector3Like, ignoreHole = false): number {
     for (let i = 0, n = parts.length; i < n; i++) {
         const part = parts[i]
 

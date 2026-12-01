@@ -37,7 +37,7 @@ function Plant({
             }
 
             damagedBy.add(bullet.id)
-            ref.current?.hit(normal)
+            ref.current?.bend(normal)
             createLeaves({
                 position: point,
                 size: [.25, .25, .25],

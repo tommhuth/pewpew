@@ -140,13 +140,7 @@ export default function LeafMesh() {
             _rotation[1] = leaf.phase * .3
             _rotation[2] = leaf.phase * .7
 
-            setMatrixAt({
-                instance: leafInstance,
-                index: leaf.index,
-                position,
-                rotation: _rotation,
-                scale: leaf.scale,
-            })
+            setMatrixAt(leafInstance, leaf.index, position, _rotation, leaf.scale)
         }
     })
 

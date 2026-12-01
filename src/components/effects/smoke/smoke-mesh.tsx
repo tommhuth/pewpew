@@ -128,12 +128,7 @@ export default function SmokeMesh() {
             smoke.radius = Math.min(smoke.radius, smoke.maxRadius)
             smoke.position[0] = clamp(smoke.position[0], WORLD_RIGHT_EDGE + smoke.radius * .5, WORLD_LEFT_EDGE - smoke.radius * .5)
 
-            setMatrixAt({
-                instance: smokeInstance,
-                index: smoke.index,
-                position,
-                scale: smoke.radius,
-            })
+            setMatrixAt(smokeInstance, smoke.index, position, undefined, smoke.radius)
         }
     })
 

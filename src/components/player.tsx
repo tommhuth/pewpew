@@ -19,7 +19,7 @@ import { LineSegments, Mesh, Vector3 } from "three"
 import playerModel from "@assets/models/player.glb"
 import { useControls } from "@src/hooks/use-controls"
 import { Owner } from "@src/types/bullet"
-import { createBullet } from "@components/bullets"
+import { createBullet } from "@components/bullets/bullets"
 import Hitbox from "@components/hitbox"
 import { useCollisionDetection } from "@src/hooks/use-collision-detection"
 import { useGridClient } from "@src/hooks/use-grid-client"
@@ -41,6 +41,8 @@ function getTerrainHeight(parts: WorldPart[], position: Vector3) {
 
     return height
 }
+
+const bulletColor = "#c2f7ff"
 
 export default function Player() {
     const { nodes } = useGLTF(playerModel) as unknown as { nodes: { player: Mesh } }
@@ -123,6 +125,7 @@ export default function Player() {
             ],
             owner: Owner.PLAYER,
             rotation: Math.PI * -.5,
+            color: bulletColor,
             speed: BULLET_SPEED,
         })
         nextShotAt.current = Date.now() + FIRE_FREQUENCY

@@ -184,13 +184,7 @@ export default function ParticleMesh() {
                 velocity[1] *= -particle.restitution
             }
 
-            setMatrixAt({
-                instance: particleInstance,
-                index: particle.index,
-                position,
-                rotation,
-                scale: radius,
-            })
+            setMatrixAt(particleInstance, particle.index, position, rotation, radius)
         }
     })
 

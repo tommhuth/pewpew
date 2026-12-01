@@ -37,7 +37,7 @@ export const treeVariants = Object.entries(TreeType)
 
 export type TreeModelRef = {
     // tilts away from the normal, any bullet
-    hit: (normal: Tuple3, amount?: number) => void
+    bend: (normal: Tuple3, amount?: number) => void
     // hit flash, on damage only
     flash: () => void
 }
@@ -51,17 +51,22 @@ const _quat = new Quaternion()
 const _axis = new Vector3()
 const _pos = new Vector3()
 
-export default function TreeModel({ ref, variant, position, ...rest }: TreeModelProps) {
+export default function TreeModel({
+    ref,
+    variant,
+    position,
+    ...rest
+}: TreeModelProps) {
     const { nodes } = useGLTF(treesModel) as unknown as { nodes: Record<TreeType, Mesh> }
-    const tiltRef = useRef<Group>(null)
-    const oRef = useRef<Group>(null)
+    const innerRef = useRef<Group>(null)
+    const outerRef = useRef<Group>(null)
     const spring = useMemo(() => new QuaternionSpring(random.integer(90, 110), random.integer(2, 4)), [])
 
-    const flash = useMaterialSwap(tiltRef, spacebitsMaterialPool)
-    const bend = useBend(tiltRef)
+    const flash = useMaterialSwap(innerRef, spacebitsMaterialPool)
+    const bend = useBend(innerRef)
 
     useImperativeHandle(ref, () => ({
-        hit: bend,
+        bend,
         flash,
     }), [bend, flash])
 
@@ -82,16 +87,16 @@ export default function TreeModel({ ref, variant, position, ...rest }: TreeModel
 
         spring.update(_quat, ndelta(delta))
 
-        oRef.current?.quaternion.copy(spring.current)
+        outerRef.current?.quaternion.copy(spring.current)
     })
 
     return (
         <group
             position={position}
-            ref={oRef}
+            ref={outerRef}
         >
             <group
-                ref={tiltRef}
+                ref={innerRef}
             >
                 <mesh
                     geometry={nodes[variant].geometry}

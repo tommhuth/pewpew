@@ -17,13 +17,14 @@ import { SmokeMaterial } from "@components/effects/smoke/smoke-material"
 import { ParticleMaterial } from "@components/effects/particle/particle-material"
 import { LeafMaterial } from "@components/effects/leaf/leaf-material"
 import { ExhaustMaterial } from "@components/entities/rocket/exhaust-material"
+import { BulletMaterial } from "@components/bullets/bullet-material"
 
 export default {
     Group, MeshBasicMaterial, MeshLambertMaterial, MeshPhongMaterial, SphereGeometry,
     Mesh, BoxGeometry, AmbientLight, DirectionalLight, LightProbe, HemisphereLight, AxesHelper,
     SpacebitsMaterial, FireballMaterial, ShockwaveMaterial, DecalMaterial, SmokeMaterial,
     ParticleMaterial, LeafMaterial, ExhaustMaterial, Color, InstancedMesh, InstancedBufferAttribute,
-    PlaneGeometry
+    PlaneGeometry, BulletMaterial,
 }
 
 declare module "@react-three/fiber" {
@@ -36,5 +37,6 @@ declare module "@react-three/fiber" {
         particleMaterial: ThreeElement<typeof ParticleMaterial>
         leafMaterial: ThreeElement<typeof LeafMaterial>
         exhaustMaterial: ThreeElement<typeof ExhaustMaterial>
+        bulletMaterial: ThreeElement<typeof BulletMaterial>
     }
 }

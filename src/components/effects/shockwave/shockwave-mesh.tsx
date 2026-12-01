@@ -38,12 +38,13 @@ export function updateShockwave(instance: InstancedMesh, shockwave: Shockwave, p
     const t = clamp(shockwave.time / shockwave.lifetime)
 
     setBufferAttribute(instance.geometry, "aTime", t, shockwave.index)
-    setMatrixAt({
+    setMatrixAt(
         instance,
-        index: shockwave.index,
-        position: [position[0], position[1] + 1, position[2]],
-        scale: easeOutCubic(t) * shockwave.radius,
-    })
+        shockwave.index,
+        [position[0], position[1] + 1, position[2]],
+        undefined,
+        easeOutCubic(t) * shockwave.radius,
+    )
 }
 
 export default function ShockwaveMesh({ ref }: { ref: Ref<InstancedMesh> }) {

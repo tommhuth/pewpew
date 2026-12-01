@@ -59,7 +59,7 @@ function Tree({
             }
 
             damagedBy.add(bullet.id)
-            treeModelRef.current?.hit(normal)
+            treeModelRef.current?.bend(normal)
             createParticles({
                 position: point,
                 offset: [[-.1, .1], [-.1, .1], [0, 0]],

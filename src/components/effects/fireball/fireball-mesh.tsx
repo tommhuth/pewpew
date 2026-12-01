@@ -80,12 +80,13 @@ export function updateFireball(
         fireball.position[2]
     )
 
-    setMatrixAt({
+    setMatrixAt(
         instance,
-        index: fireball.index,
-        position: _fireballPosition,
-        scale: fireball.time < 0 ? 0 : piecewiseLerp(_fireballBlend, easeOutQuart(t)),
-    })
+        fireball.index,
+        _fireballPosition,
+        undefined,
+        fireball.time < 0 ? 0 : piecewiseLerp(_fireballBlend, easeOutQuart(t)),
+    )
     setBufferAttribute(instance.geometry, "aTime", t, fireball.index)
 }
 

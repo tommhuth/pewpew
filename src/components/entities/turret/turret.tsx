@@ -13,9 +13,10 @@ import { useGridClient } from "@src/hooks/use-grid-client"
 import { Owner } from "@src/types/bullet"
 import { EntityType, TurretEntity } from "@src/types/entity"
 import { ndelta } from "@lib/helpers/utils"
-import { createBullet } from "@components/bullets"
+import { createBullet } from "@components/bullets/bullets"
 import { timeout } from "@lib/timeout"
 
+const bulletColor = "#ffc9db"
 const particleColor = "#ed9d79"
 
 function Turret({
@@ -129,6 +130,7 @@ function Turret({
                     ],
                     rotation,
                     owner: Owner.ENEMY,
+                    color: bulletColor,
                     speed: 10,
                 })
                 time.current = 0

@@ -10,7 +10,7 @@ import { useBend } from "@src/hooks/use-bend"
 
 export type PlantModelRef = {
     // tilts away from the normal, any bullet
-    hit: (normal: Tuple3, amount?: number) => void
+    bend: (normal: Tuple3, amount?: number) => void
     // hit flash, on damage only
     flash: () => void
 }
@@ -27,7 +27,7 @@ export default function PlantModel({ ref, position, ...rest }: PlantModelProps) 
     const bend = useBend(tiltRef)
 
     useImperativeHandle(ref, () => ({
-        hit: bend,
+        bend,
         flash,
     }), [bend, flash])
 
