@@ -59,6 +59,7 @@ export const parsedMaps = Object.values(storedMaps).map(({ terrain, placements }
 
                     case EntityType.PLANT:
                     case EntityType.ROCKET:
+                    case EntityType.CRYSTAL:
                         return {
                             ...placement,
                             health: 100

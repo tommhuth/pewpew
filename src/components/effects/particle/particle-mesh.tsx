@@ -4,11 +4,10 @@ import random from "@huth/random"
 import { PARTICLE_COUNT } from "@lib/const"
 import { useStore } from "@lib/store"
 import { addScaled, dampFactor, ndelta, scaleXZ, setColorAt, setMatrixAt } from "@lib/helpers/utils"
-import { getPartTerrainHeightAt, OUTSIDE_TERRAIN_HEIGHT } from "@lib/world/terrain"
+import { getTerrainHeightAt } from "@lib/world/terrain"
 import LoopCounter from "@lib/helpers/loop-counter"
 import { useInstanceClear } from "@src/hooks/use-instance-clear"
 import { Tuple2, Tuple3 } from "@src/types/global"
-import { WorldPart } from "@src/types/world"
 import { useFrame } from "@react-three/fiber"
 import { useLights } from "@components/effects/lights/lights"
 import type { ParticleMaterial } from "./particle-material"
@@ -107,21 +106,6 @@ export async function createParticles({
 
 const geometry = new SphereGeometry(1, 3, 4)
 const colors = new Float32Array(PARTICLE_COUNT * 3).fill(1)
-const _terrainPosition = new Vector3()
-
-function getTerrainHeight(position: Tuple3, parts: WorldPart[]) {
-    _terrainPosition.set(position[0], position[1], position[2])
-
-    for (let i = 0, n = parts.length; i < n; i++) {
-        const part = parts[i]
-
-        if (position[2] >= part.position.z && position[2] < part.position.z + part.size[1]) {
-            return part.position.y + getPartTerrainHeightAt(part.terrain, _terrainPosition, part.position.z)
-        }
-    }
-
-    return OUTSIDE_TERRAIN_HEIGHT
-}
 
 export default function ParticleMesh() {
     const [particleInstance, setParticleInstance] = useTransitionedState<InstancedMesh | null>(null)
@@ -149,7 +133,7 @@ export default function ParticleMesh() {
                 particles.splice(i, 1)
                 continue
             }
-            const floorY = getTerrainHeight(position, world.parts)
+            const floorY = getTerrainHeightAt(world.parts, position)
             const grounded = position[1] <= floorY + radius + .15
             const magnitude = Math.abs(velocity[0]) + Math.abs(velocity[2])
 

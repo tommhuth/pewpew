@@ -1,5 +1,5 @@
 import { useTransitionedState } from "@src/hooks/use-transitioned-state"
-import { BufferGeometry, DoubleSide, Float32BufferAttribute, InstancedMesh, Vector3 } from "three"
+import { BufferGeometry, DoubleSide, Float32BufferAttribute, InstancedMesh } from "three"
 import random from "@huth/random"
 import { LEAF_COUNT } from "@lib/const"
 import { useStore } from "@lib/store"
@@ -89,7 +89,6 @@ geometry.setIndex([
 geometry.computeVertexNormals()
 
 const GRAVITY = 1
-const _position = new Vector3()
 const _rotation: Tuple3 = [0, 0, 0]
 
 export default function LeafMesh() {
@@ -131,7 +130,7 @@ export default function LeafMesh() {
             scaleXZ(velocity, damping)
 
             // landed, the instance is left where it is until the slot is reused
-            if (position[1] <= getTerrainHeightAt(world.parts, _position.set(...position))) {
+            if (position[1] <= getTerrainHeightAt(world.parts, position)) {
                 leaves.splice(i, 1)
                 continue
             }

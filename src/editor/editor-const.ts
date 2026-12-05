@@ -1,4 +1,5 @@
 import { TreeType } from "@components/entities/tree/tree-model"
+import { CrystalType } from "@components/entities/crystal/crystal-model"
 import { EntityType } from "@src/types/entity"
 import { PlacementKind } from "./editor-types"
 
@@ -20,4 +21,9 @@ export const defaultPlantKind: PlacementKind = {
 
 export const defaultRocketKind: PlacementKind = {
     type: EntityType.ROCKET,
+}
+
+export const defaultCrystalKind: PlacementKind = {
+    type: EntityType.CRYSTAL,
+    variant: CrystalType.CLUSTER_MEDIUM_A,
 }

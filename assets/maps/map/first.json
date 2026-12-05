@@ -457,6 +457,17 @@
                 11
             ],
             "rotation": 0
+        },
+        {
+            "type": "crystal",
+            "variant": "Crystal_Cluster_Medium_A",
+            "id": "13618bc7-1a66-4dca-9429-8e437f3ca1bb",
+            "position": [
+                1.75,
+                3.311692882567878e-15,
+                0.75
+            ],
+            "rotation": 0
         }
     ]
 }

@@ -88,6 +88,7 @@ const BULLET_SCALE: Tuple3 = [BULLET_SIZE * 1.5, 1, .2]
 const _lightInnerColor = new Color("#fff")
 const _lightOuterColor = new Color("#fff")
 const geometry = new PlaneGeometry(1, 1, 1, 1)
+const terrainColor = "#5a69e9"
 
 geometry.rotateX(-Math.PI * .5)
 
@@ -120,10 +121,10 @@ export default function Bullets() {
                     point: point.toArray()
                 })
             } else if (terrainHit) {
-                const { position } = bullet.line
+                const position = bullet.line.position.toArray()
 
                 createParticles({
-                    position: position.toArray(),
+                    position,
                     offset: [[-.1, .1], [-.1, .1], [-.1, .1]],
                     normal: [
                         -bullet.line.direction.x,
@@ -134,7 +135,7 @@ export default function Bullets() {
                     count: [2, 4],
                     radius: [.05, .15],
                     stagger: [0, 0],
-                    color: "#5a69e9",
+                    color: terrainColor,
                 })
                 dead = true
             }

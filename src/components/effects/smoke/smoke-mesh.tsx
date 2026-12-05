@@ -1,6 +1,6 @@
 import { useTransitionedState } from "@src/hooks/use-transitioned-state"
 import { useFrame } from "@react-three/fiber"
-import { InstancedMesh, Vector3 } from "three"
+import { InstancedMesh } from "three"
 import random from "@huth/random"
 import { SMOKE_COUNT, WORLD_LEFT_EDGE, WORLD_RIGHT_EDGE } from "@lib/const"
 import { useStore } from "@lib/store"
@@ -73,8 +73,6 @@ export function createSmoke({
     }
 }
 
-const _position = new Vector3()
-
 export default function SmokeMesh() {
     const [smokeInstance, setSmokeInstance] = useTransitionedState<InstancedMesh | null>(null)
     const [material, setMaterial] = useTransitionedState<SmokeMaterial | null>(null)
@@ -100,7 +98,7 @@ export default function SmokeMesh() {
             const smoke = smokes[i]
             const { position, velocity } = smoke
 
-            const groundAt = getTerrainHeightAt(world.parts, _position.set(...position), true)
+            const groundAt = getTerrainHeightAt(world.parts, position, true)
             const endPosition = groundAt - smoke.maxRadius
 
             if (position[2] < player.object.position.z - diagonal || position[1] - endPosition < restMargin) {

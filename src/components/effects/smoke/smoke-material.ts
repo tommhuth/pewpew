@@ -114,7 +114,7 @@ const fragmentShader = /* glsl */`
         );
 
         if (ditherStep(gl_FragCoord.xy, shadow, 2., .5) == 0) {
-            gl_FragColor.rgb *= .9 + vec3(0., 0., .045);
+            gl_FragColor.rgb *= .7 + vec3(0., 0., .2);
         }
 
         gl_FragColor.a = 1.; 

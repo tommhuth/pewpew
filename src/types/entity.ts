@@ -1,6 +1,7 @@
 import { Tuple3 } from "./global"
 import type { ModelType } from "@components/model"
 import type { TreeType } from "@components/entities/tree/tree-model"
+import type { CrystalType } from "@components/entities/crystal/crystal-model"
 import type Health from "@lib/helpers/health"
 
 export const EntityType = {
@@ -9,6 +10,7 @@ export const EntityType = {
     TREE: "tree",
     PLANT: "plant",
     ROCKET: "rocket",
+    CRYSTAL: "crystal",
 } as const
 
 export type EntityType = typeof EntityType[keyof typeof EntityType]
@@ -48,8 +50,13 @@ interface RocketPlacement extends BasePlacement {
     type: typeof EntityType.ROCKET
 }
 
+interface CrystalPlacement extends BasePlacement {
+    type: typeof EntityType.CRYSTAL
+    variant: CrystalType
+}
+
 // placed by a world part, position is part local
-export type EntityPlacement = BuildingPlacement | TurretPlacement | TreePlacement | PlantPlacement | RocketPlacement
+export type EntityPlacement = BuildingPlacement | TurretPlacement | TreePlacement | PlantPlacement | RocketPlacement | CrystalPlacement
 
 interface BaseEntity {
     id: string
@@ -88,4 +95,9 @@ export interface RocketEntity extends BaseEntity {
     type: typeof EntityType.ROCKET
 }
 
-export type Entity = BuildingEntity | TurretEntity | TreeEntity | PlantEntity | RocketEntity
+export interface CrystalEntity extends BaseEntity {
+    type: typeof EntityType.CRYSTAL
+    variant: CrystalType
+}
+
+export type Entity = BuildingEntity | TurretEntity | TreeEntity | PlantEntity | RocketEntity | CrystalEntity

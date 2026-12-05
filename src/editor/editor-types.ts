@@ -1,6 +1,7 @@
 import { Terrain } from "@lib/world/terrain"
 import { ModelType } from "@components/model"
 import { TreeType } from "@components/entities/tree/tree-model"
+import { CrystalType } from "@components/entities/crystal/crystal-model"
 import { EntityType } from "@src/types/entity"
 import { Tuple3 } from "@src/types/global"
 
@@ -25,6 +26,7 @@ export type PlacementKind =
     | { type: typeof EntityType.TREE, variant: TreeType }
     | { type: typeof EntityType.PLANT, scale: number }
     | { type: typeof EntityType.ROCKET }
+    | { type: typeof EntityType.CRYSTAL, variant: CrystalType }
 
 export type EditorPlacement = PlacementTransform & PlacementKind
 

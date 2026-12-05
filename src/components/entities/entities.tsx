@@ -5,6 +5,7 @@ import Turret from "./turret/turret"
 import Tree from "./tree/tree"
 import Plant from "./plant/plant"
 import Rocket from "./rocket/rocket"
+import Crystal from "./crystal/crystal"
 
 export default function Entities() {
     const entities = useStore(i => i.world.entities)
@@ -21,6 +22,8 @@ export default function Entities() {
                 return <Plant key={entity.id} {...entity} />
             case EntityType.ROCKET:
                 return <Rocket key={entity.id} {...entity} />
+            case EntityType.CRYSTAL:
+                return <Crystal key={entity.id} {...entity} />
         }
     })
 }

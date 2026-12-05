@@ -1,9 +1,10 @@
 import { ModelType } from "@components/model"
 import { TreeType } from "@components/entities/tree/tree-model"
+import { CrystalType } from "@components/entities/crystal/crystal-model"
 import { EntityType } from "@src/types/entity"
 import { Tuple3 } from "@src/types/global"
 
-export type BoundingBoxKey = ModelType | TreeType | typeof EntityType.TURRET | typeof EntityType.PLANT | typeof EntityType.ROCKET
+export type BoundingBoxKey = ModelType | TreeType | CrystalType | typeof EntityType.TURRET | typeof EntityType.PLANT | typeof EntityType.ROCKET
 
 export interface BoundingBox {
     min: Tuple3
@@ -100,6 +101,12 @@ export const boundingBoxes: Partial<Record<BoundingBoxKey, [min: Tuple3, max: Tu
     [EntityType.TURRET]: [[-.92, 0, -.44], [1.55, .84, .46]],
     [EntityType.PLANT]: [[-1.05, -.08, -.82], [.95, 1.02, .83]],
     [EntityType.ROCKET]: [[-.32, -1.13, -.17], [.32, 1.27, .17]],
+    [CrystalType.CLUSTER_MEDIUM_A]: [[-.7, 0, -.54], [.7, 1.98, .54]],
+    [CrystalType.CLUSTER_MEDIUM_B]: [[-.55, 0, -.57], [.55, 1.7, .57]],
+    [CrystalType.OUTCROP_ARCH]: [[-1.33, 0, -.55], [1.33, 2.28, .55]],
+    [CrystalType.SPIRE_LARGE]: [[-1.01, 0, -.83], [1.01, 3.25, .83]],
+    [CrystalType.WALL_SEGMENT_A]: [[-1.43, 0, -.68], [1.43, 2.66, .68]],
+    [CrystalType.WALL_SEGMENT_B]: [[-1.06, 0, -.53], [1.06, 2.32, .53]],
 }
 
 export function getBoundingBox(key: BoundingBoxKey): BoundingBox | undefined {

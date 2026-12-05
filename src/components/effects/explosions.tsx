@@ -13,7 +13,7 @@ import ParticleMesh from "./particle/particle-mesh"
 import LeafMesh from "./leaf/leaf-mesh"
 import DecalMesh from "./decal/decal-mesh"
 import SmokeMesh from "./smoke/smoke-mesh"
-import { createTerrainShockwave } from "@components/world/terrain/terrain-material"
+import { createTerrainShockwave } from "@components/world/terrain/shockwaves"
 import { wait } from "@lib/timeout"
 
 export interface Explosion {

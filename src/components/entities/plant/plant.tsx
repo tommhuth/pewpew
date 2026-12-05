@@ -1,7 +1,8 @@
 import { memo, useEffect, useEffectEvent, useMemo, useRef } from "react"
 import Hitbox from "@components/hitbox"
 import { createLeaves } from "@components/effects/leaf/leaf-mesh"
-import { removeEntities } from "@lib/store"
+import { removeEntities, useStore } from "@lib/store"
+import { useSink } from "@src/hooks/use-sink"
 import { useCollisionDetection } from "@src/hooks/use-collision-detection"
 import { useGridClient } from "@src/hooks/use-grid-client"
 import { Owner } from "@src/types/bullet"
@@ -20,7 +21,9 @@ function Plant({
     rotation,
     position: [x, y, z],
 }: PlantEntity) {
+    const grid = useStore(i => i.world.grid)
     const ref = useRef<PlantModelRef>(null)
+    const [sinkRef, sink] = useSink(coll.size[1] * scale + .5)
     const damagedBy = useMemo(() => new Set<string>(), [])
     const client = useGridClient(
         [x, y + coll.offset[1], z],
@@ -31,6 +34,7 @@ function Plant({
     useCollisionDetection({
         client,
         autoRemove: false,
+        active: () => health.value > 0,
         bullet: ({ bullet, point, normal }) => {
             if (damagedBy.has(bullet.id)) {
                 return
@@ -71,7 +75,9 @@ function Plant({
             velocity: [1, 1.5, 1.5],
             count: [4, 6],
         })
-        removeEntities([id])
+        // out of the grid so nothing hits it while sinking
+        grid.remove(client)
+        sink(() => removeEntities([id]))
     })
 
     useEffect(() => {
@@ -86,12 +92,13 @@ function Plant({
 
     return (
         <>
-            <PlantModel
-                ref={ref}
-                scale={scale}
-                position={[x, y, z]}
-                rotation-y={rotation}
-            />
+            <group ref={sinkRef} position={[x, y, z]}>
+                <PlantModel
+                    ref={ref}
+                    scale={scale}
+                    rotation-y={rotation}
+                />
+            </group>
             <Hitbox
                 position={client.position}
                 size={client.size}

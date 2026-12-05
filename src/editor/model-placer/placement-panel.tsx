@@ -1,8 +1,9 @@
 import { ModelType } from "@components/model"
 import { TreeType, treeVariants } from "@components/entities/tree/tree-model"
+import { CrystalType, crystalVariants } from "@components/entities/crystal/crystal-model"
 import { EntityType } from "@src/types/entity"
 import { setPlacementKind, updatePlacement, useEditorStore } from "../store"
-import { defaultPlantKind, defaultRocketKind, defaultTreeKind, defaultTurretKind } from "../editor-const"
+import { defaultCrystalKind, defaultPlantKind, defaultRocketKind, defaultTreeKind, defaultTurretKind } from "../editor-const"
 import { ModelSelect } from "../model-select/model-select"
 import { VectorInput } from "../vector-input/vector-input"
 import { RangeInput } from "../range-input/range-input"
@@ -17,6 +18,8 @@ function makePlacementData(type: ModelType | EntityType) {
             return defaultPlantKind
         case EntityType.ROCKET:
             return defaultRocketKind
+        case EntityType.CRYSTAL:
+            return defaultCrystalKind
         default:
             return { type: type as ModelType }
     }
@@ -49,6 +52,25 @@ export default function PlacementPanel({ className = "" }: { className?: string 
                     }}
                 >
                     {treeVariants.map(([name, value]) => (
+                        <option key={value} value={value}>
+                            {name}
+                        </option>
+                    ))}
+                </select>
+            )}
+
+            {placement.type === EntityType.CRYSTAL && (
+                <select
+                    className="bg-transparent uppercase"
+                    aria-label="Variant"
+                    value={placement.variant}
+                    onChange={(e) => {
+                        updatePlacement(placement.id, {
+                            variant: e.currentTarget.value as CrystalType,
+                        })
+                    }}
+                >
+                    {crystalVariants.map(([name, value]) => (
                         <option key={value} value={value}>
                             {name}
                         </option>

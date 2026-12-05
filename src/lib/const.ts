@@ -5,7 +5,7 @@ import { MAP_CELL_SIZE, MAP_DEPTH } from "@lib/world/terrain"
 // world bounds the player can move within
 export const WORLD_CENTER_X = 0
 export const WORLD_LEFT_EDGE = 5.5
-export const WORLD_RIGHT_EDGE = -5.5
+export const WORLD_RIGHT_EDGE = -WORLD_LEFT_EDGE
 export const WORLD_TOP_EDGE = 5
 export const WORLD_BOTTOM_EDGE = .5
 

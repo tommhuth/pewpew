@@ -13,6 +13,7 @@ import { EditorMode, EditorPlacement } from "../editor-types"
 import { SelectionBox } from "../selection-box/selection-box"
 import PlantModel from "@components/entities/plant/plant-model"
 import RocketModel from "@components/entities/rocket/rocket-model"
+import CrystalModel from "@components/entities/crystal/crystal-model"
 
 const noPlacements: EditorPlacement[] = []
 
@@ -26,6 +27,8 @@ function renderEntity(placement: EditorPlacement) {
             return <PlantModel rotation-y={placement.rotation} scale={placement.scale} />
         case EntityType.ROCKET:
             return <RocketModel rotation-y={placement.rotation} />
+        case EntityType.CRYSTAL:
+            return <CrystalModel variant={placement.variant} rotation-y={placement.rotation} />
         default:
             return <Model type={placement.type} rotation-y={placement.rotation} />
     }

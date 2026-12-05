@@ -83,11 +83,6 @@ export default function Lights() {
                 shadow-bias={-.001}
                 shadow-radius={2}
             />
-            <directionalLight
-                color="#fff"
-                position={[-1, .5, -1]}
-                intensity={0}
-            />
         </>
     )
 }

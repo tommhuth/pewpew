@@ -473,6 +473,17 @@
                 7
             ],
             "rotation": 0
+        },
+        {
+            "type": "crystal",
+            "variant": "Crystal_Spire_Large",
+            "id": "f8eadc92-f06e-4238-8b98-9c5af071aa64",
+            "position": [
+                -1.25,
+                0,
+                1.5
+            ],
+            "rotation": 0
         }
     ]
 }

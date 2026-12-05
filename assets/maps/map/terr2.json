@@ -387,6 +387,28 @@
                 3.25
             ],
             "rotation": 0
+        },
+        {
+            "type": "crystal",
+            "variant": "Crystal_Wall_Segment_B",
+            "id": "dd27535f-01cd-4c08-bcb2-ca9b0e4c4fc0",
+            "position": [
+                0.5,
+                2.5451055548840983e-15,
+                4.5
+            ],
+            "rotation": 0
+        },
+        {
+            "type": "crystal",
+            "variant": "Crystal_Cluster_Medium_B",
+            "id": "8ee1398f-3e5b-4525-8e83-923b620f7484",
+            "position": [
+                -2.5,
+                0,
+                12
+            ],
+            "rotation": 0
         }
     ]
 }

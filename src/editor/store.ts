@@ -173,7 +173,8 @@ export function updatePlacement(
     data: Partial<DistributiveOmit<EditorPlacement, "id" | "type">>
 ) {
     updateMap(({ placements }) => ({
-        placements: placements.map(i => i.id === id ? { ...i, ...data } : i),
+        // data is partial over every kind, caller keeps it matching the placement
+        placements: placements.map(i => i.id === id ? { ...i, ...data } as EditorPlacement : i),
     }))
 }
 

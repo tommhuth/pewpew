@@ -304,6 +304,17 @@
                 2
             ],
             "rotation": 0
+        },
+        {
+            "type": "crystal",
+            "variant": "Crystal_Outcrop_Arch",
+            "id": "4c4ee583-21ec-450f-a8dd-972fe0a75826",
+            "position": [
+                3.75,
+                0,
+                12.25
+            ],
+            "rotation": 0.3490658503988659
         }
     ]
 }

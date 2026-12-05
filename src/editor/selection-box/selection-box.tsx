@@ -7,6 +7,7 @@ function boundingBoxKey(placement: EditorPlacement): BoundingBoxKey {
         case EntityType.TURRET:
             return EntityType.TURRET
         case EntityType.TREE:
+        case EntityType.CRYSTAL:
             return placement.variant
         default:
             return placement.type

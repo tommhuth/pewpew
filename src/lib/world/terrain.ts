@@ -50,9 +50,17 @@ export function getCellPosition(x: number, z: number, start: Vector3Like = _orig
 }
 
 // world -> cell local space, -1 to 1 like the glb pieces, rotation undone
-function toCellLocal(position: Vector3Like, ix: number, iz: number, startZ: number, rotation: number) {
-    let u = (position.x - (ix - MAP_WIDTH / 2) * MAP_CELL_SIZE) / MAP_CELL_SIZE * 2 - 1
-    let v = (position.z - startZ - iz * MAP_CELL_SIZE) / MAP_CELL_SIZE * 2 - 1
+function toCellLocal(
+    position: Vector3Like | Tuple3,
+    ix: number,
+    iz: number,
+    startZ: number,
+    rotation: number
+) {
+    let x = Array.isArray(position) ? position[0] : position.x
+    let z = Array.isArray(position) ? position[2] : position.z
+    let u = (x - (ix - MAP_WIDTH / 2) * MAP_CELL_SIZE) / MAP_CELL_SIZE * 2 - 1
+    let v = (z - startZ - iz * MAP_CELL_SIZE) / MAP_CELL_SIZE * 2 - 1
 
     // inverse of rotation.y = +90deg is (x, z) -> (-z, x)
     // applied once per quarter turn it undoes the rotation, giving local space
@@ -65,12 +73,14 @@ function toCellLocal(position: Vector3Like, ix: number, iz: number, startZ: numb
 
 export function getPartTerrainHeightAt(
     terrain: Terrain,
-    position: Vector3Like,
+    position: Vector3Like | Tuple3,
     startZ: number,
     ignoreHole = false
 ): number {
-    let ix = Math.floor(position.x / MAP_CELL_SIZE + MAP_WIDTH / 2)
-    let iz = Math.floor((position.z - startZ) / MAP_CELL_SIZE)
+    let x = Array.isArray(position) ? position[0] : position.x
+    let z = Array.isArray(position) ? position[2] : position.z
+    let ix = Math.floor(x / MAP_CELL_SIZE + MAP_WIDTH / 2)
+    let iz = Math.floor((z - startZ) / MAP_CELL_SIZE)
     let cell = terrain[iz]?.[ix]
 
     if (!cell) {
@@ -127,11 +137,17 @@ export function getTerrainHit(bullet: Bullet, parts: WorldPart[]): WorldPart | n
 }
 
 // world terrain height at a position
-export function getTerrainHeightAt(parts: WorldPart[], position: Vector3Like, ignoreHole = false): number {
+export function getTerrainHeightAt(
+    parts: WorldPart[],
+    position: Vector3Like | Tuple3,
+    ignoreHole = false
+): number {
+    let z = Array.isArray(position) ? position[2] : position.z
+
     for (let i = 0, n = parts.length; i < n; i++) {
         const part = parts[i]
 
-        if (position.z >= part.position.z && position.z < part.position.z + part.size[1]) {
+        if (z >= part.position.z && z < part.position.z + part.size[1]) {
             return part.position.y + getPartTerrainHeightAt(part.terrain, position, part.position.z, ignoreHole)
         }
     }

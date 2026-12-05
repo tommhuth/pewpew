@@ -83,6 +83,7 @@ export const modelGroups: Record<string, (ModelType | EntityType)[]> = {
     "Entities": [
         EntityType.TURRET,
         EntityType.ROCKET,
+        EntityType.CRYSTAL,
     ],
     "Base": [
         ModelType.BASEMODULE_A,
