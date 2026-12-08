@@ -5,8 +5,6 @@ import { clamp } from "./helpers/utils"
 const _right = new Vector3()
 const _up = new Vector3()
 
-// measured from a fixed inset-0 element (see root.tsx) since innerWidth/innerHeight
-// are stale or short in ios standalone mode, falls back to window until first measure
 const viewportSize: Tuple2 = [window.innerWidth, window.innerHeight]
 
 export function setViewportSize(width: number, height: number) {
@@ -18,10 +16,11 @@ export function getViewportSize(): Readonly<Tuple2> {
     return viewportSize
 }
 
-// pixelated render: render at 1/pixelSize resolution and
-// let the browser upscale with image-rendering: pixelated
+// render px per world unit 
+const PX_PER_UNIT = 25
+
 export function getPixelSize() {
-    return Math.min(...viewportSize) < 800 ? 2 : 3
+    return Math.max(2, Math.round(getZoom() / PX_PER_UNIT))
 }
 
 export function getDpr() {
