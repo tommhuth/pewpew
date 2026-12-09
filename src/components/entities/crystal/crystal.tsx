@@ -10,6 +10,10 @@ import { useGridClient } from "@src/hooks/use-grid-client"
 import { Owner } from "@src/types/bullet"
 import { CrystalEntity, EntityType } from "@src/types/entity"
 import { addCrystalLight, clearCrystalLight } from "@components/world/terrain/crystal-lights"
+import { useFrame } from "@react-three/fiber"
+import { createSparks } from "@components/effects/sparks/spark-mesh"
+import { useTransitionedState } from "@src/hooks/use-transitioned-state"
+import random from "@huth/random"
 
 const crystalParticleColors = ["#bee336", "#31e0b1"]
 
@@ -22,6 +26,7 @@ function Crystal({
 }: CrystalEntity) {
     const grid = useStore(i => i.world.grid)
     const ref = useRef<CrystalModelRef>(null)
+    const [dead, setDead] = useTransitionedState(false)
     const box = useMemo(() => getCollisionBox(variant, rotation), [variant, rotation])
     const [sinkRef, sink] = useSink(box.size[1] + .5)
     const client = useGridClient(
@@ -34,6 +39,12 @@ function Crystal({
         client,
         active: () => health.value > 0,
         bullet: ({ bullet, point, normal }) => {
+            createSparks({
+                position: [x, y + 1, z],
+                speed: [6, 12],
+                count: [20, 30],
+                offset: [-1, 2]
+            })
             createParticles({
                 position: point,
                 normal,
@@ -51,6 +62,7 @@ function Crystal({
     })
 
     const handleDead = useEffectEvent(() => {
+        setDead(true)
         createParticles({
             position: client.position,
             offset: [[-.5, .5], [-.5, 0], [-.5, .5]],
@@ -62,15 +74,20 @@ function Crystal({
             color: crystalParticleColors,
         })
 
+        createSparks({
+            position: [x, y + 1, z],
+            speed: [2, 5],
+            count: [40, 50],
+            offset: [-1, 1]
+        })
         grid.remove(client)
         clearCrystalLight(id)
         sink(() => removeEntities([id]))
     })
 
-    useEffect(
-        () => addCrystalLight(id, [x, y, z], Math.max(box.size[0], box.size[2]) + 1.5),
-        [id, x, y, z, box]
-    )
+    useEffect(() => {
+        return addCrystalLight(id, [x, y, z], Math.max(box.size[0], box.size[2]) + 1.5)
+    }, [id, x, y, z, box])
 
     useEffect(() => health.onChange(value => {
         ref.current?.flash()
@@ -79,6 +96,17 @@ function Crystal({
             handleDead()
         }
     }), [health])
+
+    useFrame(() => {
+        if (dead) return
+
+        let radius = Math.max(box.size[0], box.size[2]) / 2
+
+        createSparks({
+            position: [x, y, z],
+            radius: [radius * .5, radius]
+        })
+    })
 
     return (
         <>

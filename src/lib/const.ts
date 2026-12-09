@@ -47,3 +47,4 @@ export const PARTICLE_COUNT = 900
 export const DECAL_COUNT = 30
 export const SMOKE_COUNT = 1500
 export const LEAF_COUNT = 350
+export const SPARK_COUNT = 600

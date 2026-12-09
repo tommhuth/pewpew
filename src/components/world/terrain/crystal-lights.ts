@@ -4,6 +4,7 @@ import LoopCounter from "@lib/helpers/loop-counter"
 import { Tuple3 } from "@src/types/global"
 
 const crystalPalette = [
+    "#fff",
     "#fdf005",
     "#b9d240",
     "#2f8f7a",
@@ -92,7 +93,7 @@ export const crystalLightsChunk = /* glsl */`
             litCrystal = max(litCrystal, mix(dist * n, 1., smoothstep(.5, 1., dist)) * crystalLight.strength);
         }
 
-        int crystalStep = ditherStep(gl_FragCoord.xy, litCrystal, 5., .85);
+        int crystalStep = ditherStep(gl_FragCoord.xy, litCrystal, float(CRYSTAL_PALETTE_SIZE + 1), .85);
 
         if (crystalStep > 0) {
             gl_FragColor.rgb = uCrystalPalette[CRYSTAL_PALETTE_SIZE - crystalStep];

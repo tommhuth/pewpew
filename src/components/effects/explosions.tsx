@@ -15,6 +15,7 @@ import DecalMesh from "./decal/decal-mesh"
 import SmokeMesh from "./smoke/smoke-mesh"
 import { createTerrainShockwave } from "@components/world/terrain/shockwaves"
 import { wait } from "@lib/timeout"
+import SparkMesh from "./sparks/spark-mesh"
 
 export interface Explosion {
     id: string
@@ -146,6 +147,7 @@ export default function Explosions() {
             <LeafMesh />
             <DecalMesh />
             <SmokeMesh />
+            <SparkMesh />
         </>
     )
 }
