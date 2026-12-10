@@ -13,6 +13,7 @@ import Bullets from "@components/bullets/bullets"
 import Explosions from "@components/effects/explosions"
 import { plantMaterial } from "@components/entities/plant/plant-material"
 import { glassMaterial } from "@components/entities/glass-material"
+import { crystalMaterial } from "@components/entities/crystal/crystal-material"
 import { boxGeometry } from "@lib/const"
 import { exhaustMaterial } from "@components/entities/rocket/exhaust-material"
 
@@ -57,7 +58,7 @@ export default function App() {
 
     return (
         <>
-            {loading && [plantMaterial, exhaustMaterial, glassMaterial].map(material => {
+            {loading && [plantMaterial, exhaustMaterial, glassMaterial, crystalMaterial].map(material => {
                 return (
                     <mesh
                         key={material.uuid}

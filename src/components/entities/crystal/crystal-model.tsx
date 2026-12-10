@@ -3,7 +3,7 @@ import { useGLTF } from "@react-three/drei"
 import { ThreeElements } from "@react-three/fiber"
 import { Mesh } from "three"
 import crystalsModel from "@assets/models/crystals.glb"
-import { spacebitsMaterial, spacebitsMaterialPool } from "@components/entities/spacebits-material"
+import { crystalMaterial, crystalMaterialPool } from "./crystal-material"
 import { useMaterialSwap } from "@src/hooks/use-material-swap"
 
 export enum CrystalType {
@@ -29,7 +29,7 @@ type CrystalModelProps = {
 export default function CrystalModel({ ref, variant, ...rest }: CrystalModelProps) {
     const { nodes } = useGLTF(crystalsModel) as unknown as { nodes: Record<CrystalType, Mesh> }
     const meshRef = useRef<Mesh>(null)
-    const flash = useMaterialSwap(meshRef, spacebitsMaterialPool)
+    const flash = useMaterialSwap(meshRef, crystalMaterialPool)
 
     useImperativeHandle(ref, () => ({ flash }), [flash])
 
@@ -37,7 +37,7 @@ export default function CrystalModel({ ref, variant, ...rest }: CrystalModelProp
         <mesh
             ref={meshRef}
             geometry={nodes[variant].geometry}
-            material={spacebitsMaterial}
+            material={crystalMaterial}
             castShadow
             receiveShadow
             dispose={null}

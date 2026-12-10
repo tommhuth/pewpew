@@ -14,6 +14,7 @@ import { useFrame } from "@react-three/fiber"
 import { createSparks } from "@components/effects/sparks/spark-mesh"
 import { useTransitionedState } from "@src/hooks/use-transitioned-state"
 import random from "@huth/random"
+import { ndelta } from "@lib/helpers/utils"
 
 const crystalParticleColors = ["#bee336", "#31e0b1"]
 
@@ -24,6 +25,7 @@ function Crystal({
     rotation,
     position: [x, y, z],
 }: CrystalEntity) {
+    const nextSparkAt = useRef(0)
     const grid = useStore(i => i.world.grid)
     const ref = useRef<CrystalModelRef>(null)
     const [dead, setDead] = useTransitionedState(false)
@@ -89,28 +91,40 @@ function Crystal({
         return addCrystalLight(id, [x, y, z], Math.max(box.size[0], box.size[2]) + 1.5)
     }, [id, x, y, z, box])
 
-    useEffect(() => health.onChange(value => {
-        ref.current?.flash()
+    useEffect(() => {
+        return health.onChange(value => {
+            ref.current?.flash()
 
-        if (value === 0) {
-            handleDead()
-        }
-    }), [health])
-
-    useFrame(() => {
-        if (dead) return
-
-        let radius = Math.max(box.size[0], box.size[2]) / 2
-
-        createSparks({
-            position: [x, y, z],
-            radius: [radius * .5, radius]
+            if (value === 0) {
+                handleDead()
+            }
         })
+    }, [health])
+
+    useFrame((state, delta) => {
+        if (dead) {
+            return
+        }
+
+        nextSparkAt.current -= ndelta(delta) * 1_000
+
+        if (nextSparkAt.current <= 0) {
+            let radius = Math.max(box.size[0], box.size[2]) / 2
+
+            createSparks({
+                position: [x, y, z],
+                radius: [radius * .5, radius]
+            })
+            nextSparkAt.current = random.pick(25, 45, 55, 70, 90)
+        }
     })
 
     return (
         <>
-            <group ref={sinkRef} position={[x, y, z]}>
+            <group
+                ref={sinkRef}
+                position={[x, y, z]}
+            >
                 <CrystalModel
                     ref={ref}
                     variant={variant}
