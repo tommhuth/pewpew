@@ -8,8 +8,8 @@ export class CrystalMaterial extends SpacebitsMaterial {
         spacebits_color: spacebitsChunks.spacebits_color + /* glsl */`
             float bottom = 0.;
             float top = .65;
-            float shade = clamp((vWorldPosition.y - bottom) / (top - bottom), 0., 1.);
-            int dithered = ditherStep(gl_FragCoord.xy, shade, 2., .6);
+            float light = clamp((vWorldPosition.y - bottom) / (top - bottom), 0., 1.);
+            int dithered = ditherStep(gl_FragCoord.xy, light, 2., .6);
 
             if (dithered == 0) {
                 discard;
